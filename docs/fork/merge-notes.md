@@ -34,6 +34,7 @@
 | v4.2.4~v4.2.6 | 11-21 | `f788a3a` | 2 冲突（预判全中）：manifest `4.2.6moon`、bundle 重建；坐标便签收藏/世界书标题目录/防剧透铺垫直通，moon 资产逐点核验在位 | 735/733+1时序红+1skip |
 | v4.2.7~v4.2.8 | 11-22 | `31320e6` | 2 冲突（预判全中）：manifest `4.2.8moon`、bundle 重建；线潜伏注入补回/功能开关管手动+自动直通，moon 资产逐点核验在位 | 729/727+1时序红+1skip |
 | v4.2.9 | 11-24 | `48657ac` | 2 冲突（预判全中）：manifest `4.2.9moon`、bundle 重建；桌面拖选松手不误关弹窗直通，moon 资产逐点核验在位 | 730/728+1时序红+1skip |
+| v4.2.10 | 11-29 | `a83cf29` | 2 冲突（预判全中）：manifest `4.2.10moon`、bundle 重建；间按需查千千结/追问出处直通（走 MK 公开桥），moon 资产逐点核验在位 | 737/735+1时序红+1skip |
 
 ---
 
@@ -73,3 +74,11 @@
 冲突恰为预判两处：manifest（版本 `4.2.9moon`、js 键以重建 bundle 真实哈希回填 `20261124.994f7d2ea327cc8b`、css 键与描述不变）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,306.28 kB）。`modal.js` 与两个上游测试文件 3-way 合并结果与上游逐字节相同（本仓未改这些文件）；20 个产权文件清单核对无增删，其余 18 个（AGENTS/memory.js/清洗器/settings/测试适配等）与合并前逐字节零变化，moon 文案与三参 `bindTagField` 经重建 bundle 实检在位（`本栏改动会同步到构画`、`sp-mem-keeptags`）。清洗器金样与千千结 SHA-256 逐字节一致（`a61361cb…`）。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
 
 全量 730 项（+1 上游新例）：728 通过、1 skip；唯一红为已知时序红 `ledger/ui-refresh`（单跑 2/2 绿，归因见 merge-playbook §4，形态与上轮相同）。
+
+## v4.2.10（2026-11-29，合并提交 `a83cf29`）
+
+上游 `8d9f38a` 单发布（`971065d` 为文档微调）：在「间」按需查千千结——新模块 `business/space/qianqianjie.js` 按问法触发千结/千事/千人查询，平时闲聊不再读全局记忆源（即使全局选了其他记忆源也可点名查询）；查到记录经 `qqjEvidence`/`qqjEvidenceRef` 随 assistant 楼持久化出处（区分事情在哪楼提出、哪楼解决，关窗重开可续问）；涉及人物头像时随消息送模型图，诊断只记「头像图像未写入诊断」占位（`api/client.js` 新增 `redactDiagnosticImages`）；便携聊天导出剥离两类证据字段（`coordinateNote` 旧剥离保留）。查询走千千结公开桥 `readContext`（兄弟仓 MK v1.3.5 未改公开桥与 `docs/public-api.md`，跨仓兼容）。上游自带新测试：`business/space/qianqianjie.test.js` 6 例 + `api/client.test.js` 1 例，`context.test.js`/`memory-source-production.test.mjs` 随新行为改写。
+
+冲突恰为预判两处：manifest（版本 `4.2.10moon`、js 键以重建 bundle 真实哈希回填 `20261129.a425d2e87fa9e3a8`、css 键与描述不变；`package.json` 随上游 4.2.10）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,331.34 kB）。`index.js` 3-way 自动合并：§6 行集合 md5 与合并前本地 delta 全等（上游仅 MODULE_INTROS 新增一行「帮我查千事」说明），moon 三句文案、三参 `bindTagField`（8775）、清洗设置区逐点在位，重建 bundle 实检 `本栏改动会同步到构画`、`sp-mem-keeptags` 命中。合并提交改动恰为上游 19 个变更文件，17 个未涉产权文件与合并前逐字节零变化。清洗器金样与千千结 SHA-256 逐字节一致（`a61361cb…`）。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
+
+全量 737 项（+7 上游新例）：735 通过、1 skip；唯一红为已知时序红 `ledger/ui-refresh`（单跑 2/2 绿，归因见 merge-playbook §4，形态与上轮相同）。
