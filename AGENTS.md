@@ -56,4 +56,4 @@ node --test --test-isolation=none '**/*.test.js' 'test/*.test.mjs'   # 当前 73
 
 - **分支** `master`；**上游基线** v4.2.10（上游提交 `8d9f38a`）；**当前版本** `manifest.json` = `4.2.10moon`；合并提交 `a83cf29`。
 - **全量基线**：737 项中 735 通过、1 已知时序红（`ledger/ui-refresh` 单跑 2/2 绿）、1 skip；2 项显式 spawn 用例受沙箱 `EPERM` 偶发拦截（本轮通过）；构建与 bundle 哈希门禁通过。
-- **兄弟仓库**：`ST-MyriadKnots` 已同步至 v1.3.5（合并提交 `f1ad877`）；两仓清洗器金样 SHA-256 保持一致。
+- **兄弟仓库**：`ST-MyriadKnots` 已同步至 v1.3.6（合并提交 `44f2a59`）；两仓清洗器金样 SHA-256 保持一致。
