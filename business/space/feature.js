@@ -37,6 +37,7 @@ export function createSpaceFeature(env = {}) {
         repository,
         activePageId: ui.activePageId,
         loadConfig: env.loadConfig,
+        captureOutlineDraft: context.captureOutlineDraft,
         buildMessages: context.buildMessages,
         postCompletion: env.postCompletion,
         openSettings: env.openSettings,
@@ -81,12 +82,12 @@ export function createSpaceFeature(env = {}) {
         ui.renderHistory(chat.history());
         renderFailure();
     };
-    const onChatChanged = ({ enabled = true } = {}) => {
+    const onChatChanged = ({ preserveDrafts = false } = {}) => {
         chat.abort('chat-changed');
         chatRevision += 1;
         failureNotes.clearAll(); renderFailure();
         ui.clearWidgets();
-        if (!enabled) return;
+        if (preserveDrafts) return;
         repository.clearMemory();
         ui.resetPages();
         ui.emptyMessages();
@@ -107,10 +108,10 @@ export function createSpaceFeature(env = {}) {
         ui.clearWidgets();
         if (env.isOpen?.()) ui.renderHistory(chat.history());
     };
-    const refreshFromStore = kind => {
+    const refreshFromStore = (kind, { preserveDrafts = false } = {}) => {
         if (kind !== 'space-chat') return;
         chat.load();
-        ui.resetPages();
+        ui.resetPages({ preserveDrafts });
         if (env.isOpen?.()) ui.renderHistory(chat.history());
     };
     return Object.freeze({

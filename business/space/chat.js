@@ -16,6 +16,7 @@ export function createSpaceChat(env = {}) {
     const send = async (userMsg, pageId = activePageId()) => {
         if (busy) return Object.freeze({ status: 'busy' });
         const target = repository.capture();
+        const outlineDraft = env.captureOutlineDraft?.(target);
         const before = history();
         const appended = appendSpaceUser(before, userMsg, pageId);
         if (!repository.replace(target, appended.history)) {
@@ -38,6 +39,7 @@ export function createSpaceChat(env = {}) {
             }
             const messages = await env.buildMessages?.({
                 target,
+                outlineDraft,
                 pageId,
                 pages: repository.pages(),
                 userMsg,
@@ -60,6 +62,7 @@ export function createSpaceChat(env = {}) {
             diagnostic.accepted({ phase: 'response' });
             const widgetContext = {
                 pageId,
+                ...(messages?.worldInfoReferences ? { worldInfoReferences: messages.worldInfoReferences } : {}),
                 ...(messages?.qqjEvidence ? { qqjEvidence: messages.qqjEvidence } : {}),
                 ...(messages?.qqjEvidenceRef ? { qqjEvidenceRef: messages.qqjEvidenceRef } : {}),
                 ...(Array.isArray(messages?.pointBaselines) ? { pointBaselines: messages.pointBaselines } : {}),
