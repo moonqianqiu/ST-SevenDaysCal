@@ -35,6 +35,7 @@
 | v4.2.7~v4.2.8 | 11-22 | `31320e6` | 2 冲突（预判全中）：manifest `4.2.8moon`、bundle 重建；线潜伏注入补回/功能开关管手动+自动直通，moon 资产逐点核验在位 | 729/727+1时序红+1skip |
 | v4.2.9 | 11-24 | `48657ac` | 2 冲突（预判全中）：manifest `4.2.9moon`、bundle 重建；桌面拖选松手不误关弹窗直通，moon 资产逐点核验在位 | 730/728+1时序红+1skip |
 | v4.2.10 | 11-29 | `a83cf29` | 2 冲突（预判全中）：manifest `4.2.10moon`、bundle 重建；间按需查千千结/追问出处直通（走 MK 公开桥），moon 资产逐点核验在位 | 737/735+1时序红+1skip |
+| v4.2.11+v4.2.12 | 12-04 | `57b6df7` | 2 冲突（预判全中）：manifest `4.2.12moon`+新增 hooks 键、bundle 重建；间取资料/线推进/TT 2.4-2.5 适配直通，§6 index.js MATCH | 760/758+1时序红+1skip |
 
 ---
 
@@ -82,3 +83,11 @@
 冲突恰为预判两处：manifest（版本 `4.2.10moon`、js 键以重建 bundle 真实哈希回填 `20261129.a425d2e87fa9e3a8`、css 键与描述不变；`package.json` 随上游 4.2.10）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,331.34 kB）。`index.js` 3-way 自动合并：§6 行集合 md5 与合并前本地 delta 全等（上游仅 MODULE_INTROS 新增一行「帮我查千事」说明），moon 三句文案、三参 `bindTagField`（8775）、清洗设置区逐点在位，重建 bundle 实检 `本栏改动会同步到构画`、`sp-mem-keeptags` 命中。合并提交改动恰为上游 19 个变更文件，17 个未涉产权文件与合并前逐字节零变化。清洗器金样与千千结 SHA-256 逐字节一致（`a61361cb…`）。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
 
 全量 737 项（+7 上游新例）：735 通过、1 skip；唯一红为已知时序红 `ledger/ui-refresh`（单跑 2/2 绿，归因见 merge-playbook §4，形态与上轮相同）。
+
+## v4.2.11+v4.2.12（2026-12-04，合并提交 `57b6df7`）
+
+上游 `0b664b2` 汇总两个发布（40 文件、+1853/−383）。v4.2.11：「间」按问题读取相关创作资料并区分已发生剧情与讨论中的设想，追问世界设定时重读世界书正文；「间」直接点名「千千结」也能查档，省略主题沿用当前窗口话题；适配 TauriTavern 2.4/2.5（主楼流式保留楼内卡、虚拟列表回滚恢复卡/展开/收藏；重复通知保页面弹窗、同聊天重载读新记录保草稿、插件内生成失败进请求错误处理）；「线」手动/自动推进参考近期玩家行动与 AI 正文判断进展/暂搁/收束/淡出，「结案/已结案」归收束、终态可空「下一步」。v4.2.12：修复「间」日常说法生成的面草稿误报较早方案，空大纲可应用，应用前核对正式面版本。落点：`business/space/*`（context、ui、qianqianjie、feature、schema、prompts、material-references、render）、`business/lines/*`（history 增玩家楼层、schema 终态别名）、`business/inline|coordinate|axis`、`index.js`（+228，新增 `registerChatSurface`）、manifest 新增 `"hooks": {"chatSurface": "registerChatSurface"}`。
+
+冲突恰为预判两处：manifest（版本 `4.2.12moon`、js 键以重建 bundle 真实哈希回填 `20261204.77d7b9aab9c25305`、css 键与描述不变；上游新增 `hooks` 键在冲突块外自动并入并保留；`package.json` 随上游 4.2.12）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,352,490 B）。`index.js` 3-way 自动合并：§6 行集合 md5 与合并前本地 delta 全等（`d38e2e13…`）；合并树实检 moon 三句文案、三参 `bindTagField`、两栏同名拒绝落存与上游 `registerChatSurface` 同帧共存，0 冲突标记。本仓 20 个产权文件清单核对无增删，其余 17 个（AGENTS/memory.js/清洗器/settings/测试适配等）与合并前逐字节零变化；清洗器金样与千千结 SHA-256 逐字节一致（`a61361cb…`）。上游新增/改写测试无 `<content>/<location>` 或 `removeTags` 依赖 → 无 §2.1 适配。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
+
+全量 760 项（+23 上游新例）：758 通过、1 skip；唯一红为已知时序红 `ledger/ui-refresh`（单跑 2/2 绿，归因见 merge-playbook §4，形态与上轮相同）。
