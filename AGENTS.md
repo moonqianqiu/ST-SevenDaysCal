@@ -45,7 +45,7 @@ git grep -n '^<<<<<<<'            # 匹配数必须为 0
 # 2) 本地产权差异清单核对（恰为 merge-playbook §7 所列 20 文件）
 git diff --name-only upstream/master
 # 3) 全量测试（必须 isolation=none——默认隔离 spawn 子进程在沙箱报 EPERM 伪红）
-node --test --test-isolation=none '**/*.test.js' 'test/*.test.mjs'   # 当前 760/758 + 1 已知时序红 + 1 skip
+node --test --test-isolation=none '**/*.test.js' 'test/*.test.mjs'   # 逐文件跑 784/783 + 1 skip 全绿；合并跑 775/759/15 系上游测试全局 bindStoryClock 互染（纯上游同集），以逐文件为准
 # 4) 与 ST-MyriadKnots 跨仓终验对拍
 #    40 例金样与 MK src/tag-sanitizer.golden.json 逐字节一致，双实现输出 0 差异
 ```
@@ -54,6 +54,6 @@ node --test --test-isolation=none '**/*.test.js' 'test/*.test.mjs'   # 当前 76
 
 ## 当前状态（合并/发布后原地更新本节，旧值删除不保留）
 
-- **分支** `master`；**上游基线** v4.2.12（上游提交 `0b664b2`）；**当前版本** `manifest.json` = `4.2.12moon`；合并提交 `57b6df7`。
-- **全量基线**：760 项中 758 通过、1 已知时序红（`ledger/ui-refresh` 单跑 2/2 绿）、1 skip；2 项显式 spawn 用例受沙箱 `EPERM` 偶发拦截（本轮通过）；构建与 bundle 哈希门禁通过。
-- **兄弟仓库**：`ST-MyriadKnots` 已同步至 v1.3.10（合并提交 `a766646`）；两仓清洗器金样 SHA-256 保持一致。
+- **分支** `master`；**上游基线** v4.2.12 tip（上游提交 `115fc18`，版本号仍 `4.2.12` 未发新版）；**当前版本** `manifest.json` = `4.2.12moon`；合并提交 `fd08cf6`（2026-12-14）。
+- **全量基线**：逐文件 **784 项 / 783 通过 / 0 失败 / 1 skip 全绿**；`--test-isolation=none` 合并跑 775/759/15（纯上游树同失败集 742/724/18，上游测试全局 `bindStoryClock` 互染，归因见 merge-notes 本节）；2 项显式 spawn 用例受沙箱 `EPERM` 偶发拦截；构建与 bundle 哈希门禁通过。
+- **兄弟仓库**：`ST-MyriadKnots` 已同步至 v1.3.10 tip（合并提交 `d022683`）；两仓清洗器金样 SHA-256 保持一致。

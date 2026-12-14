@@ -36,6 +36,7 @@
 | v4.2.9 | 11-24 | `48657ac` | 2 冲突（预判全中）：manifest `4.2.9moon`、bundle 重建；桌面拖选松手不误关弹窗直通，moon 资产逐点核验在位 | 730/728+1时序红+1skip |
 | v4.2.10 | 11-29 | `a83cf29` | 2 冲突（预判全中）：manifest `4.2.10moon`、bundle 重建；间按需查千千结/追问出处直通（走 MK 公开桥），moon 资产逐点核验在位 | 737/735+1时序红+1skip |
 | v4.2.11+v4.2.12 | 12-04 | `57b6df7` | 2 冲突（预判全中）：manifest `4.2.12moon`+新增 hooks 键、bundle 重建；间取资料/线推进/TT 2.4-2.5 适配直通，§6 index.js MATCH | 760/758+1时序红+1skip |
+| v4.2.12 tip（未发版） | 12-14 | `fd08cf6` | 2 冲突（预判全中）：manifest `4.2.12moon`+键 `20261214.cc271aeffd819cf2`、bundle 重建；轴只读历法/五位数年份/365 天直通，§6 index.js MATCH | 784/783+1skip |
 
 ---
 
@@ -91,3 +92,13 @@
 冲突恰为预判两处：manifest（版本 `4.2.12moon`、js 键以重建 bundle 真实哈希回填 `20261204.77d7b9aab9c25305`、css 键与描述不变；上游新增 `hooks` 键在冲突块外自动并入并保留；`package.json` 随上游 4.2.12）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,352,490 B）。`index.js` 3-way 自动合并：§6 行集合 md5 与合并前本地 delta 全等（`d38e2e13…`）；合并树实检 moon 三句文案、三参 `bindTagField`、两栏同名拒绝落存与上游 `registerChatSurface` 同帧共存，0 冲突标记。本仓 20 个产权文件清单核对无增删，其余 17 个（AGENTS/memory.js/清洗器/settings/测试适配等）与合并前逐字节零变化；清洗器金样与千千结 SHA-256 逐字节一致（`a61361cb…`）。上游新增/改写测试无 `<content>/<location>` 或 `removeTags` 依赖 → 无 §2.1 适配。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
 
 全量 760 项（+23 上游新例）：758 通过、1 skip；唯一红为已知时序红 `ledger/ui-refresh`（单跑 2/2 绿，归因见 merge-playbook §4，形态与上轮相同）。
+
+## v4.2.12 tip（未发版，2026-12-14，合并提交 `fd08cf6`）
+
+上游 `0b664b2`（v4.2.12 tag）之后到 `115fc18` 的 6 提交（3 合并；36 文件、+767/−413），**未发新版本号**（`manifest.version` 仍 `4.2.12`，上游 tip 缓存键已到 `20261213.f6832b51…`）。能力：**「轴」只读历法接口**（PR #23）——`business/axis` 提供当前历法与聊天日期只读读取（MK 同轮「跟随构画历法」对接）；**五位数年份**（PR #22）——`business/calendar/date.js`/`utils/cn-date.js`/`ledger`/`point/parse` 统一 `\d{4,5}` 年，编辑默认历法后仍保留自定义年份；**内置历法固定 365 天**（`115fc18`，未设置/独立十二月/跟随模式二月 28 天）；`business/axis/phone.js` 自定义月表/年表对齐。
+
+两处物理冲突（预判全中）：manifest（版本保 **`4.2.12moon`**、js 键以重建 bundle 真实哈希回填 **`20261214.cc271aeffd819cf2`**、css 键/描述/hooks 不变；`package.json` 版本随上游仍 4.2.12）与 `gouhua-app.js`（Rolldown 1.2.6 重建，1,350,523 B）。`index.js` 3-way 自动合并：§6 行集合 md5 与合并前本地 delta 全等（`b14ecd6f…`）；上游独有改动文件与上游逐字节一致；本仓 moon 资产（`memory.js`、`runtime/tag-sanitizer.js`、`runtime/settings.js`、`utils/tag-names.js`、金样、测试适配、AGENTS/docs）合并后零变化；清洗器金样与 MK SHA-256 逐字节一致（`a61361cb…`）。上游未动自家 `AGENTS.md`，upstream-agent-contract 无新增条款。
+
+**本轮无 §2.1 适配**（上游新增/改写测试无 `<location>/<content>/<story>` 或 `removeTags` 依赖）。
+
+**测试基线与归因（新形态）**：逐文件执行 **784 项 / 783 通过 / 0 失败 / 1 skip 全绿**。而 `--test-isolation=none` 合并跑为 775/759/15 红——**纯上游树同命令复现同一失败集**（742 项/724 通过/18 红，含 2 个环境例），根因是上游新测试在顶层/用例内调用 `bindStoryClock` 写模块级全局 deps（`business/axis/axis-calendar.test.js:159`、`business/ledger/stable-floor.test.js:29`），无隔离时多个测试文件互染时间解析全局态（单跑 `story-clock.test.js` 20/20 绿）；非本仓回归。`AGENTS.md` 全量基线改为以逐文件结果为准（命令注释同步）。
